@@ -1,0 +1,2 @@
+ALTER TABLE `Foods`
+ADD COLUMN `energy_per_100g` FLOAT NULL;

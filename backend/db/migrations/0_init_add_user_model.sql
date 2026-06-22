@@ -1,0 +1,23 @@
+-- MySQL migration: create Users and Uploads tables.
+
+CREATE TABLE IF NOT EXISTS `Users` (
+    `id` VARCHAR(36) PRIMARY KEY NOT NULL,
+    `name` VARCHAR(120) NOT NULL,
+    `email` VARCHAR(255) NOT NULL UNIQUE,
+    `password` TEXT NOT NULL,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `Uploads` (
+    `id` VARCHAR(36) PRIMARY KEY NOT NULL,
+    `file_name` VARCHAR(255) NOT NULL,
+    `file_size` INTEGER NOT NULL,
+    `file_type` VARCHAR(120) NOT NULL,
+    `s3_key` TEXT NOT NULL,
+    `s3_url` TEXT NOT NULL,
+    `upload_id` VARCHAR(255),
+    `status` VARCHAR(32) NOT NULL DEFAULT 'pending',
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

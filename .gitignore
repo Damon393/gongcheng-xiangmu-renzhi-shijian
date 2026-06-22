@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.*
+!.env.example
+.DS_Store
+frontend/.DS_Store
+frontend/src/.DS_Store
+backend/data/app-data.json
+*.zip
+*.pptx
